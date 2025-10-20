@@ -1,0 +1,5 @@
+# Local/machine-specific configuration files
+exports.local.zsh
+
+# Any other local files
+*.local.zsh
