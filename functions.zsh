@@ -106,3 +106,40 @@ extract() {
         echo "'$1' is not a valid file"
     fi
 }
+
+# Save clipboard contents to a new file in current directory
+cliptofile() {
+    # Prompt for filename
+    echo -n "Enter filename (without extension): "
+    read filename
+
+    # Prompt for extension
+    echo "Select file extension:"
+    echo "1) .md (markdown)"
+    echo "2) .txt (text)"
+    echo "3) Custom"
+    echo -n "Choice (1-3): "
+    read ext_choice
+
+    case $ext_choice in
+        1) ext=".md" ;;
+        2) ext=".txt" ;;
+        3)
+            echo -n "Enter custom extension (with dot): "
+            read ext
+            ;;
+        *)
+            echo "Invalid choice, using .txt"
+            ext=".txt"
+            ;;
+    esac
+
+    # Create full filepath
+    filepath="${filename}${ext}"
+
+    # Get clipboard and save to file
+    pbpaste > "$filepath"
+
+    # Confirm
+    echo "Clipboard saved to: $filepath"
+}
